@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP6 Flask — Index</title>
+    <!-- url_for('static', ...) : lien vers /static/style.css (slide 13 cours Flask) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+
+<div id="table_container">
+
+    <table id="myTable">
+        <thead>
+            <tr>
+                <!--
+                  Tri côté serveur : clic => /?order=desc (ou asc)
+                  Le paramètre GET 'order' est lu dans app.py via request.args
+                  (slide 5 cours : HTTP/Formulaires)
+                  Le symbole ▲ / ▼ indique l'ordre courant.
+                -->
+                <th id="th_num" class="col_number">
+                    {% if order == 'asc' %}
+                        <a href="{{ url_for('index', order='desc') }}">N° ▲</a>
+                    {% else %}
+                        <a href="{{ url_for('index', order='asc') }}">N° ▼</a>
+                    {% endif %}
+                </th>
+                <th class="col_text">Nom</th>
+                <th class="col_text">Prénom</th>
+                <th class="col_number">Points</th>
+                <th class="col_chkbox">
+                    <!-- Select-all : feature client-side (voir script en bas)
+                         Champ id="select_all" comme dans votre version TP4_2 -->
+                    Select <input type="checkbox" id="select_all">
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Boucle Jinja2 (slide 7 cours Python : boucle for) -->
+            {% for p in persons %}
+            <tr>
+                <!-- loop.index : numéro de ligne dynamique 1-based (slide 6 TP6) -->
+                <td class="col_number">{{ loop.index }}</td>
+                <td class="col_text">{{ p.nom }}</td>
+                <td class="col_text">{{ p.prenom }}</td>
+                <td class="col_number">{{ p.points }}</td>
+                <td class="col_chkbox"><input type="checkbox"></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Résumé : nb lignes + total points (slide 6 TP6) -->
+    <div id="container_summary">
+        <p id="p1">{{ lignes }} ligne(s)</p>
+        <p id="p2"></p>
+        <p id="p3">Total point(s)= {{ total_points }}</p>
+    </div>
+
+    <!-- Boutons de contrôle (slide 6 TP6) -->
+    <div id="container_btn">
+        <a href="{{ url_for('data_json') }}"><button class="btn-consol">Console Tableau</button></a>
+        <a href="{{ url_for('form_delete') }}"><button class="btn-del">Supprimer</button></a>
+        <a href="{{ url_for('form_add') }}"><button class="btn-add">Ajouter</button></a>
+    </div>
+
+</div>
+
+<!--
+  Script JS pour le "select-all" — feature purement client-side,
+  non liée au serveur Flask (Chapitre 4 : JavaScript pour l'interactivité).
+-->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const master = document.getElementById('select_all');
+    master.addEventListener('change', function () {
+        const boxes = document.querySelectorAll('#myTable tbody input[type="checkbox"]');
+        for (const cb of boxes) cb.checked = master.checked;
+    });
+});
+</script>
+
+</body>
+</html>

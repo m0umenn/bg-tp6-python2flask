@@ -1,0 +1,125 @@
+#table_container {
+    font-family: Calibri, sans-serif;
+    width: 80%;
+    margin: 50px auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+thead {
+    background-color: #0078D7;
+    color: white;
+}
+
+#th_num {
+    cursor: pointer;
+    user-select: none;
+}
+
+#th_num:hover {
+    background-color: #005a9e;
+}
+
+/* Colonnes */
+.col_number {
+    width: 10%;
+    text-align: center;
+}
+
+.col_text {
+    width: 35%;
+    text-align: left;
+}
+
+.col_chkbox {
+    width: 10%;
+    text-align: center;
+}
+
+/* Espace Résumé */
+#container_summary {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f4f4f4;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-top: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+#container_summary p {
+    margin: 0;
+}
+
+#form_container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+}
+
+.form_group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.form_label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form_field {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+.form_field[type="number"] {
+    width: 70px;
+}
+
+#container_btn {
+    margin-top: 10px;
+}
+
+.btn-add {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 3px;
+}
+
+.btn-del {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 3px;
+}
+
+.btn-consol {
+    background-color: #ffc107;
+    color: black;
+    border: none;
+    border-radius: 3px;
+}
+
+button {
+    padding: 6px 12px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}

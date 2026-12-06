@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 Flask — Ajouter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+
+<div id="table_container">
+    <h2>Ajouter une personne</h2>
+
+    <!--
+      Formulaire d'ajout — slide 7 du TP6 :
+      action="/addPerson" method="POST"
+      Noms des champs EXACTEMENT : nom, prenom, points
+    -->
+    <form action="{{ url_for('add_person') }}" method="POST" id="form_container">
+
+        <div class="form_group">
+            <label class="form_label" for="form_nom">Nom:</label>
+            <!-- name="nom" (slide 7 TP6) -->
+            <input type="text" id="form_nom" name="nom" class="form_field" required>
+        </div>
+
+        <div class="form_group">
+            <label class="form_label" for="form_prenom">Prénom:</label>
+            <!-- name="prenom" (slide 7 TP6) -->
+            <input type="text" id="form_prenom" name="prenom" class="form_field" required>
+        </div>
+
+        <div class="form_group">
+            <label class="form_label" for="form_points">Points:</label>
+            <!-- name="points" (slide 7 TP6) -->
+            <input type="number" id="form_points" name="points" class="form_field" required>
+        </div>
+
+        <!-- Bouton Ajouter (slide 7 TP6 : soumet vers /addPerson) -->
+        <button type="submit" class="btn-add">Ajouter</button>
+
+        <!-- Bouton Annuler (slide 7 TP6 : retour vers /) -->
+        <a href="{{ url_for('index') }}"><button type="button" class="btn-del">Annuler</button></a>
+
+    </form>
+</div>
+
+</body>
+</html>

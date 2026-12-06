@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 Flask — Supprimer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+
+<div id="table_container">
+    <h2>Supprimer une personne</h2>
+
+    <!-- Rappel du tableau (slide 8 TP6) -->
+    <table id="myTable">
+        <thead>
+            <tr>
+                <th class="col_number">N°</th>
+                <th class="col_text">Nom</th>
+                <th class="col_text">Prénom</th>
+                <th class="col_number">Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in persons %}
+            <tr>
+                <td class="col_number">{{ loop.index }}</td>
+                <td class="col_text">{{ p.nom }}</td>
+                <td class="col_text">{{ p.prenom }}</td>
+                <td class="col_number">{{ p.points }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div id="container_summary">
+        <p id="p1">{{ persons|length }} ligne(s)</p>
+        <p id="p2"></p>
+        <!-- sum(attribute='points') : filtre Jinja2 pour totaliser -->
+        <p id="p3">Total point(s)= {{ persons|sum(attribute='points') }}</p>
+    </div>
+
+    <!--
+      Formulaire de suppression — slide 8 du TP6 :
+      action="/deletePerson" method="POST", champ name="id"
+    -->
+    <form action="{{ url_for('delete_person') }}" method="POST" id="form_container">
+
+        <div class="form_group">
+            <!-- name="id" : N° de la ligne à supprimer (slide 8 TP6) -->
+            <label class="form_label" for="form_id">ID:</label>
+            <input type="number" id="form_id" name="id" class="form_field" required>
+        </div>
+
+        <!-- Bouton Supprimer (slide 8 TP6) -->
+        <button type="submit" class="btn-del">Supprimer</button>
+
+        <!-- Bouton Annuler (slide 8 TP6 : retour vers /) -->
+        <a href="{{ url_for('index') }}"><button type="button" class="btn-consol">Annuler</button></a>
+
+    </form>
+</div>
+
+</body>
+</html>

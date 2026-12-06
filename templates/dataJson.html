@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 Flask — Data JSON</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="table_container">
+    <h2>Contenu du tableau en JSON</h2>
+
+    <!--
+      Affichage du JSON formaté — slide 9 du TP6
+      json_str est généré dans app.py avec json.dumps(..., indent=4)
+    -->
+    <pre id="json_view">{{ json_str }}</pre>
+
+    <!-- Bouton Retour (slide 9 TP6 : retour vers /) -->
+    <a href="{{ url_for('index') }}"><button class="btn-consol">Retour</button></a>
+</div>
+
+</body>
+</html>
